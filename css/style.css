@@ -15,12 +15,6 @@ img {
     max-width: 100%;
     height: auto;
 }
-.header-image-wrapper {
-    position: relative;
-    width: 100%;
-    text-align: center;
-    padding: 0 20px;          /* ✅ 모바일에서도 안전한 여백 */
-}
 
 .header-img {
     width: 100%;              /* ✅ 화면 너비에 맞춰 축소 */
@@ -28,65 +22,6 @@ img {
     margin: 0 auto;
     display: block;
     border-radius: 8px;
-}
-
-.header-content {
-    position: static;
-    width: 100%;              /* ✅ 좁은 화면에서도 폭을 강제로 맞춤 */
-    max-width: 1200px;
-    top: 5%;
-    left: 50%;
-    right: auto;
-    bottom: auto;
-    transform: none;
-    z-index: 2;
-
-    margin: 0 auto;
-    padding: 0 20px;
-    text-align: center;
-    background: none;
-    border-radius: 8px;
-}
-
-.header-content h1 {
-    font-size: 3rem;
-    color: #0e2202;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-}
-
-.header-content p {
-    font-size: 1.7rem;
-    color: #3a2d03;
-    font-weight: 500;
-    opacity: 0.95;
-}
-
-@media (max-width: 768px) {
-
-  /* 이미지 위에 텍스트를 올리려면: 부모는 relative */
-  .header-image-wrapper {
-    position: relative;
-  }
-
-  /* 텍스트 박스는 absolute로 이미지 위에 겹치기 */
-  .header-content {
-    position: absolute;      /* ✅ static → absolute 로 변경 */
-    top: 6%;                 /* 원하는 위치로 조절 */
-    left: 50%;
-    width: 100%;
-    max-width: 1200px;
-    padding: 0 12px;
-    z-index: 2;
-    background: none
-  }
-
-  /* 이미지가 기준이 되도록(레이아웃 깨짐 방지) */
-  .header-img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
 }
 
 nav {
@@ -102,17 +37,21 @@ nav ul {
     margin: 0 auto;
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;  /* 항상 가로 유지 */
     list-style: none;
     padding: 0;
+    overflow-x: auto;  /* 화면이 좁아지면 가로 스크롤 */
 }
 
 nav li {
     margin: 0;
+    white-space: nowrap;
 }
 
 nav a {
     display: block;
-    padding: 1rem 2rem;
+    padding: 1rem 1.5rem;  /* 가로 패딩 살짝 축소 */
     color: #1e3c72;
     text-decoration: none;
     font-weight: 600;
@@ -122,6 +61,13 @@ nav a {
 nav a:hover {
     background: #1e3c72;
     color: white;
+}
+
+@media (max-width: 768px) {
+    nav a {
+        padding: 0.8rem 1rem; /* 좁은 화면에서 더 컴팩트 */
+        font-size: 0.95rem;
+    }
 }
 
 .container {
