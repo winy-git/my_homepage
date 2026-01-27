@@ -138,8 +138,8 @@ h2 {
     .kakao-img {
         width: 40px;
         right: 8px;
-        top: auto;
-        bottom: 8px;
+        top: 8px;
+        bottom: auto;
         transform: none;
     }
 }
