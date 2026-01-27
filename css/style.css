@@ -17,7 +17,7 @@ img {
 }
 
 .header-img {
-    width: 100%;              /* ✅ 화면 너비에 맞춰 축소 */
+    width: 100%;              /* 화면 너비에 맞춰 축소 */
     max-width: 1200px;
     margin: 0 auto;
     display: block;
@@ -89,6 +89,7 @@ h2 {
 }
 
 .intro-layout {
+    position: relative;
     display: flex;
     align-items: center;     /* 세로 중앙 정렬 */
     gap: 2rem;               /* 텍스트-이미지 간격 */
@@ -109,6 +110,18 @@ h2 {
     flex: 1;                /* 텍스트 옆에서 영역 확보 */
 }
 
+.kakao-img {
+    position: absolute;
+    right: 0;             /* 오른쪽 정렬 */
+    top: 50%;             /* 세로 가운데 */
+    transform: translateY(-50%);
+
+    width: 48px;          /* 아이콘 크기 */
+    height: auto;
+    cursor: pointer;
+    z-index: 10;
+}
+
 @media (max-width: 768px) {
     .intro-layout {
         flex-direction: column-reverse; /* 이미지 → 위 / 텍스트 → 아래 */
@@ -120,6 +133,14 @@ h2 {
     }
     .intro-image-wrap {
         flex-direction: column; /* 이미지 2단은 세로 유지 */
+    }
+
+    .kakao-img {
+        width: 40px;
+        right: 8px;
+        top: auto;
+        bottom: 8px;
+        transform: none;
     }
 }
 
@@ -138,7 +159,7 @@ h2 {
 }
 
 .profile-img {
-    width: 100%;              /* ✅ 고정 폭(520px) 때문에 전체 화면이 축소되는 현상 방지 */
+    width: 100%;              /* 고정 폭(520px) 때문에 전체 화면이 축소되는 현상 방지 */
     max-width: 520px;
     height: auto;
     border-radius: 8px;
@@ -151,6 +172,14 @@ h2 {
     line-height: 1.8;
     text-align: center;
     flex: 1;
+}
+
+.kakao-img {
+        width: 40px;
+        right: 8px;
+        top: auto;
+        bottom: 8px;
+        transform: none;
 }
 
 .ip-systems {
@@ -441,7 +470,7 @@ footer p {
         width: 100%;
     }
 
-    /* ✅ 모바일에서 '상단 이미지만 과도하게 크고, 아래 요소들이 매우 작아지는' 현상 방지 */
+    /* 모바일에서 '상단 이미지만 과도하게 크고, 아래 요소들이 매우 작아지는' 현상 방지 */
     .container {
         padding: 2rem 16px;
     }
